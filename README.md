@@ -10,6 +10,17 @@ entirely in the interface; available in Dutch and English.*
 The prices come from [prijzen.nu](https://www.prijzen.nu/boodschappen), which compares about 15 Dutch supermarkets
 every day (for household and personal care also Kruidvat, Trekpleister, Etos and DA).
 
+## Installing
+
+Home Assistant 2026.11 or newer is needed.
+
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=prijzen-nu&repository=ha-supermarket-prices&category=integration)
+
+Or open **Settings > Marketplace**, choose to add a repository from a link, and paste
+`https://github.com/prijzen-nu/ha-supermarket-prices`. For this Home Assistant asks you to sign in to GitHub.
+
+By hand: copy `custom_components/prijzen_nu` to the `custom_components` folder of your configuration and restart.
+
 ## Setting up
 
 1. In Home Assistant, open **Settings > Devices & services > Add integration** and search for **Prijzen.nu**.
@@ -39,11 +50,6 @@ your target after having been above it.
 - Prices come from the supermarkets' websites; a local store can differ.
 - A product that too few supermarkets sell today has no price that day.
 - Nothing about you or the products you follow is sent to prijzen.nu.
-
-## Installing by hand
-
-Copy `custom_components/prijzen_nu` to the `custom_components` folder of your Home Assistant configuration and restart.
-Home Assistant 2026.11 or newer is needed.
 
 ## Development
 
