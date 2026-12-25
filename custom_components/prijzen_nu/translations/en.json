@@ -1,0 +1,115 @@
+{
+  "config": {
+    "abort": {
+      "cannot_connect": "Prijzen.nu can't be reached right now. Try again later.",
+      "single_instance_allowed": "Prijzen.nu is already set up. Add more products on its page."
+    },
+    "error": {
+      "no_product": "Pick a product from the list."
+    },
+    "step": {
+      "target": {
+        "data": {
+          "notify": "Send the message to",
+          "target_price": "Target price"
+        },
+        "data_description": {
+          "notify": "Your phone with the Home Assistant app, for example. Without a choice the message appears in Home Assistant itself.",
+          "target_price": "You get a message once the lowest price is at or below this. Leave it empty to only follow the price."
+        },
+        "description": "Lowest price today: {price} {per} at {shop}. [See every supermarket on prijzen.nu]({url})",
+        "title": "{product}"
+      },
+      "user": {
+        "data": {
+          "product": "Product"
+        },
+        "data_description": {
+          "product": "Type to search, for example Brinta or coffee beans (in Dutch: koffiebonen)."
+        },
+        "description": "Follow the lowest price at Dutch supermarkets. You can add more products later.",
+        "title": "Pick a product"
+      }
+    }
+  },
+  "config_subentries": {
+    "product": {
+      "abort": {
+        "cannot_connect": "Prijzen.nu can't be reached right now. Try again later.",
+        "no_price_today": "This product has no price today, so its unit isn't known. Try again tomorrow.",
+        "reconfigure_successful": "The target price has been changed."
+      },
+      "entry_type": "Product",
+      "error": {
+        "no_product": "Pick a product from the list."
+      },
+      "initiate_flow": {
+        "reconfigure": "Change target price",
+        "user": "Add product"
+      },
+      "step": {
+        "reconfigure": {
+          "data": {
+            "notify": "Send the message to",
+            "target_price": "Target price"
+          },
+          "data_description": {
+            "notify": "Your phone with the Home Assistant app, for example. Without a choice the message appears in Home Assistant itself.",
+            "target_price": "You get a message once the lowest price is at or below this. Leave it empty to only follow the price."
+          },
+          "description": "Lowest price today: {price} {per} at {shop}. [See every supermarket on prijzen.nu]({url})",
+          "title": "{product}"
+        },
+        "target": {
+          "data": {
+            "notify": "Send the message to",
+            "target_price": "Target price"
+          },
+          "data_description": {
+            "notify": "Your phone with the Home Assistant app, for example. Without a choice the message appears in Home Assistant itself.",
+            "target_price": "You get a message once the lowest price is at or below this. Leave it empty to only follow the price."
+          },
+          "description": "Lowest price today: {price} {per} at {shop}. [See every supermarket on prijzen.nu]({url})",
+          "title": "{product}"
+        },
+        "user": {
+          "data": {
+            "product": "Product"
+          },
+          "data_description": {
+            "product": "Type to search, for example Brinta or coffee beans (in Dutch: koffiebonen)."
+          },
+          "description": "Follow the lowest price at Dutch supermarkets. You can add more products later.",
+          "title": "Pick a product"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "target_reached": {
+        "name": "Target price reached",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
+      }
+    },
+    "sensor": {
+      "cheapest_supermarket": {
+        "name": "Cheapest supermarket"
+      },
+      "lowest_price": {
+        "name": "Lowest price"
+      },
+      "pack_price": {
+        "name": "Pack price"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "The prices could not be read from prijzen.nu: {error}"
+    }
+  }
+}

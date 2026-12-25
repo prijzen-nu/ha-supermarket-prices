@@ -1,0 +1,115 @@
+{
+  "config": {
+    "abort": {
+      "cannot_connect": "Prijzen.nu is nu niet bereikbaar. Probeer het later opnieuw.",
+      "single_instance_allowed": "Prijzen.nu is al ingesteld. Voeg meer producten toe op de pagina van de integratie."
+    },
+    "error": {
+      "no_product": "Kies een product uit de lijst."
+    },
+    "step": {
+      "target": {
+        "data": {
+          "notify": "Stuur het bericht naar",
+          "target_price": "Streefprijs"
+        },
+        "data_description": {
+          "notify": "Bijvoorbeeld je telefoon met de Home Assistant-app. Zonder keuze verschijnt het bericht in Home Assistant zelf.",
+          "target_price": "Je krijgt een bericht zodra de laagste prijs hierop of eronder ligt. Laat leeg om alleen de prijs te volgen."
+        },
+        "description": "Laagste prijs vandaag: {price} {per} bij {shop}. [Bekijk alle supermarkten op prijzen.nu]({url})",
+        "title": "{product}"
+      },
+      "user": {
+        "data": {
+          "product": "Product"
+        },
+        "data_description": {
+          "product": "Typ om te zoeken, bijvoorbeeld Brinta of koffiebonen."
+        },
+        "description": "Volg de laagste prijs bij de Nederlandse supermarkten. Je kunt later meer producten toevoegen.",
+        "title": "Kies een product"
+      }
+    }
+  },
+  "config_subentries": {
+    "product": {
+      "abort": {
+        "cannot_connect": "Prijzen.nu is nu niet bereikbaar. Probeer het later opnieuw.",
+        "no_price_today": "Dit product heeft vandaag geen prijs, dus de eenheid is niet bekend. Probeer het morgen opnieuw.",
+        "reconfigure_successful": "De streefprijs is aangepast."
+      },
+      "entry_type": "Product",
+      "error": {
+        "no_product": "Kies een product uit de lijst."
+      },
+      "initiate_flow": {
+        "reconfigure": "Streefprijs wijzigen",
+        "user": "Product toevoegen"
+      },
+      "step": {
+        "reconfigure": {
+          "data": {
+            "notify": "Stuur het bericht naar",
+            "target_price": "Streefprijs"
+          },
+          "data_description": {
+            "notify": "Bijvoorbeeld je telefoon met de Home Assistant-app. Zonder keuze verschijnt het bericht in Home Assistant zelf.",
+            "target_price": "Je krijgt een bericht zodra de laagste prijs hierop of eronder ligt. Laat leeg om alleen de prijs te volgen."
+          },
+          "description": "Laagste prijs vandaag: {price} {per} bij {shop}. [Bekijk alle supermarkten op prijzen.nu]({url})",
+          "title": "{product}"
+        },
+        "target": {
+          "data": {
+            "notify": "Stuur het bericht naar",
+            "target_price": "Streefprijs"
+          },
+          "data_description": {
+            "notify": "Bijvoorbeeld je telefoon met de Home Assistant-app. Zonder keuze verschijnt het bericht in Home Assistant zelf.",
+            "target_price": "Je krijgt een bericht zodra de laagste prijs hierop of eronder ligt. Laat leeg om alleen de prijs te volgen."
+          },
+          "description": "Laagste prijs vandaag: {price} {per} bij {shop}. [Bekijk alle supermarkten op prijzen.nu]({url})",
+          "title": "{product}"
+        },
+        "user": {
+          "data": {
+            "product": "Product"
+          },
+          "data_description": {
+            "product": "Typ om te zoeken, bijvoorbeeld Brinta of koffiebonen."
+          },
+          "description": "Volg de laagste prijs bij de Nederlandse supermarkten. Je kunt later meer producten toevoegen.",
+          "title": "Kies een product"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "target_reached": {
+        "name": "Streefprijs bereikt",
+        "state": {
+          "off": "Nee",
+          "on": "Ja"
+        }
+      }
+    },
+    "sensor": {
+      "cheapest_supermarket": {
+        "name": "Goedkoopste supermarkt"
+      },
+      "lowest_price": {
+        "name": "Laagste prijs"
+      },
+      "pack_price": {
+        "name": "Prijs van de verpakking"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "De prijzen konden niet van prijzen.nu worden gelezen: {error}"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "target_reached": {
+        "default": "mdi:tag-outline",
+        "state": { "on": "mdi:tag-check" }
+      }
+    },
+    "sensor": {
+      "cheapest_supermarket": { "default": "mdi:store" },
+      "lowest_price": { "default": "mdi:tag" },
+      "pack_price": { "default": "mdi:package-variant-closed" }
+    }
+  }
+}
