@@ -10,6 +10,7 @@ entirely in the interface; available in Dutch and English.*
 The prices come from [prijzen.nu](https://www.prijzen.nu/boodschappen), which compares about 15 Dutch supermarkets
 every day (for household and personal care also Kruidvat, Trekpleister, Etos and DA).
 
+<!-- ha-marketplace:exclude-start -->
 ## Installing
 
 Home Assistant 2026.11 or newer is needed.
@@ -20,6 +21,7 @@ Or open **Settings > Marketplace**, choose to add a repository from a link, and 
 `https://github.com/prijzen-nu/ha-supermarket-prices`. For this Home Assistant asks you to sign in to GitHub.
 
 By hand: copy `custom_components/prijzen_nu` to the `custom_components` folder of your configuration and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setting up
 

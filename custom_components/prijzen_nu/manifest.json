@@ -1,8 +1,16 @@
 {
   "domain": "prijzen_nu",
   "name": "Prijzen.nu Supermarket Prices",
-  "codeowners": ["@Jimbolino"],
+  "categories": [
+    "productivity_information.shopping_groceries"
+  ],
+  "codeowners": [
+    "@Jimbolino"
+  ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/prijzen-nu/ha-supermarket-prices",
   "integration_type": "service",
   "iot_class": "cloud_polling",
