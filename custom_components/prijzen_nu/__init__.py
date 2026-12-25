@@ -4,7 +4,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.start import async_at_started
 
-from .coordinator import PrijzenConfigEntry, PrijzenCoordinator
+from .coordinator import PrijzenConfigEntry, PrijzenCoordinator, alert_store
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -39,3 +39,8 @@ async def _async_reload(hass: HomeAssistant, entry: PrijzenConfigEntry) -> None:
 async def async_unload_entry(hass: HomeAssistant, entry: PrijzenConfigEntry) -> bool:
     """Unload the entry."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: PrijzenConfigEntry) -> None:
+    """Leave nothing behind."""
+    await alert_store(hass).async_remove()

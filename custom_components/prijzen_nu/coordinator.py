@@ -60,6 +60,11 @@ def alert_text(product: Product, target: float, language: str) -> tuple[str, str
     )
 
 
+def alert_store(hass: HomeAssistant) -> Store[dict[str, list[float]]]:
+    """Return the file that remembers which prices were told."""
+    return Store(hass, 1, f"{DOMAIN}.alerts")
+
+
 class PrijzenCoordinator(DataUpdateCoordinator[Prices]):
     """Today's prices for every followed product."""
 
@@ -75,7 +80,7 @@ class PrijzenCoordinator(DataUpdateCoordinator[Prices]):
             update_interval=UPDATE_INTERVAL + UPDATE_JITTER * uniform(-1, 1),
         )
         # Per followed product the target and price last told, so a restart doesn't repeat a message.
-        self._store: Store[dict[str, list[float]]] = Store(hass, 1, f"{DOMAIN}.alerts")
+        self._store = alert_store(hass)
         self._told: dict[str, list[float]] = {}
 
     @override

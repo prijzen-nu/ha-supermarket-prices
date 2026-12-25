@@ -5,7 +5,7 @@
       "single_instance_allowed": "Prijzen.nu is al ingesteld. Voeg meer producten toe op de pagina van de integratie."
     },
     "error": {
-      "no_product": "Kies een product uit de lijst."
+      "no_product": "Dit product staat nog niet in de lijst. Kies er een uit de lijst."
     },
     "step": {
       "target": {
@@ -41,7 +41,7 @@
       },
       "entry_type": "Product",
       "error": {
-        "no_product": "Kies een product uit de lijst."
+        "no_product": "Dit product staat nog niet in de lijst. Kies er een uit de lijst."
       },
       "initiate_flow": {
         "reconfigure": "Streefprijs wijzigen",

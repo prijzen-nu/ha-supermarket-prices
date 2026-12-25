@@ -5,7 +5,7 @@
       "single_instance_allowed": "Prijzen.nu is already set up. Add more products on its page."
     },
     "error": {
-      "no_product": "Pick a product from the list."
+      "no_product": "This product isn't in the list yet. Pick one from the list."
     },
     "step": {
       "target": {
@@ -41,7 +41,7 @@
       },
       "entry_type": "Product",
       "error": {
-        "no_product": "Pick a product from the list."
+        "no_product": "This product isn't in the list yet. Pick one from the list."
       },
       "initiate_flow": {
         "reconfigure": "Change target price",

@@ -166,3 +166,12 @@ def test_dutch_message():
     title, message = alert_text(parse_prices(FEED).products["beschuit"], 0.05, "nl")
     assert title == "Beschuit: € 0,045 per stuk bij Lidl"
     assert message.startswith("Beschuit (13 stuks) kost nu € 0,59. Je streefprijs is € 0,050 per stuk.")
+
+
+async def test_removing_the_integration_leaves_nothing(hass, feed, hass_storage):
+    entry = await setup(hass, target_price=4)
+    assert "prijzen_nu.alerts" in hass_storage
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert "prijzen_nu.alerts" not in hass_storage
+    assert not hass.states.async_all("sensor")
